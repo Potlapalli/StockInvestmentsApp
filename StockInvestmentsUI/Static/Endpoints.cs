@@ -8,7 +8,7 @@ namespace StockInvestmentsUI.Static
     public static class Endpoints
     {
 #if DEBUG
-        public static string BaseUrl = "http://localhost:51044/";
+        public static string BaseUrl = "https://localhost:5001/";
 #else
         public static string BaseUrl = "https://stockinvestmentsapi20210908221344.azurewebsites.net/";
 #endif

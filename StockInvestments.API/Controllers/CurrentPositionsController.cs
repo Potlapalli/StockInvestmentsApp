@@ -26,6 +26,7 @@ namespace StockInvestments.API.Controllers
     [ApiController]
     [HttpCacheExpiration(CacheLocation = CacheLocation.Public, MaxAge = 120)]
     [HttpCacheValidation(MustRevalidate = true)]
+    [Produces("application/json")]
     //[ResponseCache(CacheProfileName = "240SecondsCacheProfile")]
     public class CurrentPositionsController : ControllerBase
     {
