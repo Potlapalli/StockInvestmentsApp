@@ -9,9 +9,11 @@ namespace StockInvestmentsUI.Static
     {
 #if DEBUG
         public static string BaseUrl = "https://localhost:5001/";
+        public static string IdentityBaseUrl = "https://localhost:7096/";
 #else
         public static string BaseUrl = "https://stockinvestmentsapi20210908221344.azurewebsites.net/";
 #endif
+        public static string RegistrationEndpoint = $"{IdentityBaseUrl}api/auth/register";
         public static string CurrentPositionsEndpoint = $"{BaseUrl}api/currentPositions/";
         public static string CurrentPositionsFilteredByTotalAmountEndpoint 
             = $"{BaseUrl}api/currentPositions/filterByTotalAmount?totalAmountGreaterThan=";

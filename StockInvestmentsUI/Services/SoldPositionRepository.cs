@@ -12,19 +12,19 @@ namespace StockInvestmentsUI.Services
 {
     public class SoldPositionRepository : RepositoryBase<SoldPosition>, ISoldPositionRepository
     {
-        private readonly IHttpClientFactory _client;
+       // private readonly IHttpClientFactory _client;
 
-        public SoldPositionRepository(IHttpClientFactory client) : base(client)
+        public SoldPositionRepository(IHttpClientFactory client, TokenService tokenService) : base(client, tokenService)
         {
-            _client = client;
+           // _client = client;
         }
 
         public async Task<IList<string>> GetPositionsInProfit(string url)
         {
-            var request = new HttpRequestMessage(HttpMethod.Get, url);
+          //  var request = new HttpRequestMessage(HttpMethod.Get, url);
 
-            var client = _client.CreateClient();
-            HttpResponseMessage response = await client.SendAsync(request);
+           // var client = _client.CreateClient();
+            HttpResponseMessage response = await _client.GetAsync(url);
             if (response.StatusCode == HttpStatusCode.OK)
             {
                 var content = await response.Content.ReadAsStringAsync();
@@ -36,10 +36,10 @@ namespace StockInvestmentsUI.Services
 
         public async Task<double> GetSharesRemaining(string url)
         {
-            var request = new HttpRequestMessage(HttpMethod.Get, url);
+           // var request = new HttpRequestMessage(HttpMethod.Get, url);
 
-            var client = _client.CreateClient();
-            HttpResponseMessage response = await client.SendAsync(request);
+           // var client = _client.CreateClient();
+            HttpResponseMessage response = await _client.GetAsync(url);
             if (response.StatusCode == HttpStatusCode.OK)
             {
                 var content = await response.Content.ReadAsStringAsync();

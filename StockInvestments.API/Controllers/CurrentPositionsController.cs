@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using AutoMapper;
 using Marvin.Cache.Headers;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.JsonPatch;
 using Microsoft.AspNetCore.Mvc;
@@ -22,6 +23,7 @@ namespace StockInvestments.API.Controllers
     /// <summary>
     /// CurrentPositionsController
     /// </summary>
+    [Authorize(Policy = "ApiScope", Roles = "admin")]
     [Route("api/currentPositions")]
     [ApiController]
     [HttpCacheExpiration(CacheLocation = CacheLocation.Public, MaxAge = 120)]

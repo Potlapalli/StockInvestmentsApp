@@ -12,6 +12,8 @@ using System.Threading.Tasks;
 using StockInvestmentsUI.Contracts;
 using StockInvestmentsUI.Services;
 using Blazored.Toast;
+using StockInvestmentsUI.Handlers;
+using StockInvestmentsUI.Models;
 
 namespace StockInvestmentsUI
 {
@@ -28,14 +30,27 @@ namespace StockInvestmentsUI
         // For more information on how to configure your application, visit https://go.microsoft.com/fwlink/?LinkID=398940
         public void ConfigureServices(IServiceCollection services)
         {
+            services.AddDistributedMemoryCache();
+           // services.AddSession();
+          //  services.AddHttpContextAccessor();
+            services.AddScoped<TokenService>();
+            services.AddScoped<TokenHandler>();
             services.AddRazorPages();
             services.AddServerSideBlazor();
             services.AddBlazoredToast();
-            services.AddHttpClient();
-            services.AddTransient<ICurrentPositionRepository, CurrentPositionRepository>();
-            services.AddTransient<ISoldPositionRepository, SoldPositionRepository>();
-            services.AddTransient<IClosedPositionRepository, ClosedPositionRepository>();
-            services.AddTransient<IStockEarningRepository, StockEarningRepository>();
+            // services.AddHttpClient<ISoldPositionRepository, SoldPositionRepository>().AddHttpMessageHandler<TokenHandler>();
+            //  services.AddHttpClient<IRepositoryBase<SoldPosition>, RepositoryBase<SoldPosition>>().AddHttpMessageHandler<TokenHandler>();
+            //  services.AddHttpClient<IRepositoryBase<CurrentPosition>, RepositoryBase<CurrentPosition>>().AddHttpMessageHandler<TokenHandler>();
+            // services.AddHttpClient<IRepositoryBase<ClosedPosition>, RepositoryBase<ClosedPosition>>().AddHttpMessageHandler<TokenHandler>();
+            // services.AddHttpClient<IRepositoryBase<StockEarning>, RepositoryBase<StockEarning>>().AddHttpMessageHandler<TokenHandler>();
+            // services.AddHttpClient("ApiClient").AddHttpMessageHandler<TokenHandler>();
+            services.AddHttpClient("ApiClient");
+            services.AddScoped<ICurrentPositionRepository, CurrentPositionRepository>();
+            services.AddScoped<ISoldPositionRepository, SoldPositionRepository>();
+            services.AddScoped<IClosedPositionRepository, ClosedPositionRepository>();
+            services.AddScoped<IStockEarningRepository, StockEarningRepository>();
+            services.AddScoped<IRegistrationRepository, RegistrationRepository>();
+            services.AddScoped(typeof(IRepositoryBase<>), typeof(RepositoryBase<>));
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -56,6 +71,8 @@ namespace StockInvestmentsUI
             app.UseStaticFiles();
 
             app.UseRouting();
+
+          //  app.UseSession();
 
             app.UseEndpoints(endpoints =>
             {

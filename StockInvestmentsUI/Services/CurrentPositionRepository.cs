@@ -10,11 +10,11 @@ namespace StockInvestmentsUI.Services
 {
     public class CurrentPositionRepository : RepositoryBase<CurrentPosition>, ICurrentPositionRepository
     {
-        private readonly IHttpClientFactory _client;
+      //  private readonly IHttpClientFactory _client;
 
-        public CurrentPositionRepository(IHttpClientFactory client) : base(client)
+        public CurrentPositionRepository(IHttpClientFactory client, TokenService tokenService) : base(client, tokenService)
         {
-            _client = client;
+          //  _client = client;
         }
     }
 }

@@ -19,6 +19,7 @@ using StockInvestments.API.Contracts;
 using StockInvestments.API.Services;
 using System.Linq;
 using Microsoft.AspNetCore.Mvc.Formatters;
+using Microsoft.IdentityModel.Tokens;
 
 namespace StockInvestments.API
 {
@@ -34,6 +35,26 @@ namespace StockInvestments.API
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
+            services.AddAuthentication("Bearer")
+              .AddJwtBearer("Bearer", options =>
+              {
+                  options.Authority = "https://localhost:7096";
+                  options.Audience = "stockinvestments.api";
+                  options.TokenValidationParameters = new TokenValidationParameters
+                  {
+                      ValidateAudience = false
+                  };
+              });
+
+            services.AddAuthorization(options =>
+            {
+                options.AddPolicy("ApiScope", policy =>
+                {
+                    policy.RequireAuthenticatedUser();
+                    policy.RequireClaim("scope", "stockinvestments.api");
+                });
+            });
+
             services.AddHttpCacheHeaders((expirationModelOptions) =>
                 {
                     expirationModelOptions.MaxAge = 60;
@@ -206,6 +227,8 @@ namespace StockInvestments.API
             app.UseRouting();
 
             app.UseCors("MyPolicy");
+
+            app.UseAuthentication();
 
             app.UseAuthorization();
 

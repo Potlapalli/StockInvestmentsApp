@@ -10,11 +10,11 @@ namespace StockInvestmentsUI.Services
 {
     public class ClosedPositionRepository : RepositoryBase<ClosedPosition>, IClosedPositionRepository
     {
-        private readonly IHttpClientFactory _client;
+       // private readonly IHttpClientFactory _client;
 
-        public ClosedPositionRepository(IHttpClientFactory client) : base(client)
+        public ClosedPositionRepository(IHttpClientFactory client, TokenService tokenService) : base(client, tokenService)
         {
-            _client = client;
+           // _client = client;
         }
     }
 }
