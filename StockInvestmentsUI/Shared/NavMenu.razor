@@ -1,5 +1,23 @@
-﻿<div class="top-row pl-4 navbar navbar-dark">
+﻿@using Microsoft.AspNetCore.Components.Authorization
+<div class="top-row pl-4 navbar navbar-dark d-flex justify-content-between">
     <a class="navbar-brand" href="">StockInvestmentsUI</a>
+
+    <AuthorizeView>
+        <Authorized>
+            <span class="text-white me-2">
+                Hello, @context.User.Identity.Name!
+            </span>
+            <a class="btn btn-sm btn-outline-light" href="/signout">
+                Logout
+            </a>
+        </Authorized>
+        <NotAuthorized>
+            <a class="btn btn-sm btn-outline-light" href="/signin">
+                Login
+            </a>
+        </NotAuthorized>
+    </AuthorizeView>
+
     <button class="navbar-toggler" @onclick="ToggleNavMenu">
         <span class="navbar-toggler-icon"></span>
     </button>

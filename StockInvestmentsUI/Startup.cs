@@ -12,7 +12,6 @@ using System.Threading.Tasks;
 using StockInvestmentsUI.Contracts;
 using StockInvestmentsUI.Services;
 using Blazored.Toast;
-using StockInvestmentsUI.Handlers;
 using StockInvestmentsUI.Models;
 
 namespace StockInvestmentsUI
@@ -30,11 +29,39 @@ namespace StockInvestmentsUI
         // For more information on how to configure your application, visit https://go.microsoft.com/fwlink/?LinkID=398940
         public void ConfigureServices(IServiceCollection services)
         {
+            services.AddAuthentication(options =>
+            {
+                options.DefaultScheme = "Cookies";
+                options.DefaultChallengeScheme = "oidc";
+            })
+                .AddCookie("Cookies")
+                .AddOpenIdConnect("oidc", options =>
+                {
+                    options.Authority = "https://localhost:7096";
+                    options.ClientId = "stockinvestments.ui";
+                    options.ResponseType = "code";
+
+                    options.UsePkce = true;
+                    options.SaveTokens = true;
+
+                    options.Scope.Add("openid");
+                    options.Scope.Add("profile");
+                    options.Scope.Add("roles");
+                    options.Scope.Add("stockinvestments.api");
+
+                    options.GetClaimsFromUserInfoEndpoint = true;
+
+                    options.TokenValidationParameters.NameClaimType = "name";
+                    options.TokenValidationParameters.RoleClaimType = "role";
+
+                    options.SignedOutCallbackPath = "/signout-callback-oidc";
+                    options.SignedOutRedirectUri = "/";
+
+                });
+            services.AddAuthorization();
+            services.AddControllers();
+            services.AddHttpContextAccessor();
             services.AddDistributedMemoryCache();
-           // services.AddSession();
-          //  services.AddHttpContextAccessor();
-            services.AddScoped<TokenService>();
-            services.AddScoped<TokenHandler>();
             services.AddRazorPages();
             services.AddServerSideBlazor();
             services.AddBlazoredToast();
@@ -72,10 +99,12 @@ namespace StockInvestmentsUI
 
             app.UseRouting();
 
-          //  app.UseSession();
-
+            app.UseAuthentication();
+            app.UseAuthorization();
+        
             app.UseEndpoints(endpoints =>
             {
+                endpoints.MapControllers();
                 endpoints.MapBlazorHub();
                 endpoints.MapFallbackToPage("/_Host");
             });

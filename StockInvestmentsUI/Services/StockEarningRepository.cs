@@ -1,4 +1,5 @@
-﻿using StockInvestmentsUI.Contracts;
+﻿using Microsoft.AspNetCore.Http;
+using StockInvestmentsUI.Contracts;
 using StockInvestmentsUI.Models;
 using System;
 using System.Collections.Generic;
@@ -12,7 +13,7 @@ namespace StockInvestmentsUI.Services
     {
        // private readonly IHttpClientFactory _client;
 
-        public StockEarningRepository(IHttpClientFactory client, TokenService tokenService) : base(client, tokenService)
+        public StockEarningRepository(IHttpClientFactory client, IHttpContextAccessor httpContextAccessor) : base(client, httpContextAccessor)
         {
           //  _client = client;
         }

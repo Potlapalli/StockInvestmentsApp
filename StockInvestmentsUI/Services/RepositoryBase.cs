@@ -8,26 +8,25 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 using Newtonsoft.Json;
 using StockInvestmentsUI.Contracts;
+using Microsoft.AspNetCore.Authentication;
 
 namespace StockInvestmentsUI.Services
 {
     public class RepositoryBase<T> : IRepositoryBase<T> where T : class
     {
         protected readonly HttpClient _client;
-        private readonly TokenService _tokenService;
+        protected readonly IHttpContextAccessor _httpContextAccessor;
 
-        public RepositoryBase(IHttpClientFactory factory, TokenService tokenService)
+        public RepositoryBase(IHttpClientFactory factory, IHttpContextAccessor httpContextAccessor)
         {
             _client = factory.CreateClient("ApiClient");
-            _tokenService = tokenService;
+            _httpContextAccessor = httpContextAccessor;
         }
         public async Task<T> Get(string url, string id)
         {
-           // var request = new HttpRequestMessage(HttpMethod.Get, url + id);
-
-          //  var client = _client.CreateClient("ApiClient");
             HttpResponseMessage response = await _client.GetAsync($"{url}{id}");
             if (response.StatusCode == HttpStatusCode.OK)
             {
@@ -40,11 +39,10 @@ namespace StockInvestmentsUI.Services
 
         public async Task<IList<T>> Get(string url)
         {
-            if (!string.IsNullOrEmpty(_tokenService.AccessToken))
-            {
-                _client.DefaultRequestHeaders.Authorization =
-                    new AuthenticationHeaderValue("Bearer", _tokenService.AccessToken);
-            }
+            var accessToken = await _httpContextAccessor.HttpContext.GetTokenAsync("access_token");
+            _client.DefaultRequestHeaders.Authorization =
+                    new AuthenticationHeaderValue("Bearer", accessToken);
+            
             HttpResponseMessage response = await _client.GetAsync(url);
             if (response.StatusCode == HttpStatusCode.OK)
             {
@@ -57,13 +55,9 @@ namespace StockInvestmentsUI.Services
 
         public virtual async Task<bool> Create(string url, T obj)
         {
-           // var request = new HttpRequestMessage(HttpMethod.Post, url);
             if (obj == null)
                 return false;
 
-           // request.Content = new StringContent(JsonConvert.SerializeObject(obj), Encoding.UTF8, "application/json");
-
-         //   var client = _client.CreateClient();
             HttpResponseMessage response = await _client.PostAsJsonAsync(url, obj);
             if (response.StatusCode == HttpStatusCode.Created)
                 return true;
@@ -73,13 +67,9 @@ namespace StockInvestmentsUI.Services
 
         public async Task<bool> Update(string url, string id, T obj)
         {
-           // var request = new HttpRequestMessage(HttpMethod.Put, url + id);
             if (obj == null)
                 return false;
 
-          //  request.Content = new StringContent(JsonConvert.SerializeObject(obj), Encoding.UTF8, "application/json");
-
-           // var client = _client.CreateClient();
             HttpResponseMessage response = await _client.PutAsJsonAsync($"{url}{id}", obj);
             if (response.StatusCode == HttpStatusCode.NoContent)
                 return true;
@@ -92,9 +82,6 @@ namespace StockInvestmentsUI.Services
             if (string.IsNullOrEmpty(id))
                 return false;
 
-           // var request = new HttpRequestMessage(HttpMethod.Delete, url + id);
-
-           // var client = _client.CreateClient();
             HttpResponseMessage response = await _client.DeleteAsync($"{url}{id}");
             if (response.StatusCode == HttpStatusCode.NoContent)
                 return true;

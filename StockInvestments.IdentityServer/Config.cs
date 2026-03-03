@@ -35,18 +35,15 @@ namespace StockInvestments.IdentityServer
                 {
                     ClientId = "stockinvestments.ui",
                     //Test both GrantTypes.Code and grantTypes.ResourceOwnerPassword ,grantTypes.Hybrid to see the difference in the token response
-                    AllowedGrantTypes = GrantTypes.ResourceOwnerPassword,
-                   // RequirePkce = true,
-                  //  RequireClientSecret = true,
-                   // RedirectUris = { "https://localhost:7096/signin-oidc" },
-                  //  PostLogoutRedirectUris = { "https://localhost:7096/signout-callback-oidc" },
-                    ClientSecrets =
-                    {
-                        new Secret("secret".Sha256())
-                    },
+                    AllowedGrantTypes = GrantTypes.Code,
+                    RequirePkce = true,
+                    RequireClientSecret = false,
+                    RedirectUris = { "https://localhost:5002/signin-oidc" },
+                    PostLogoutRedirectUris = { "https://localhost:5002/signout-callback-oidc" },
                     AllowedScopes = { "openid", "profile", "roles", "stockinvestments.api" },
-                    AllowOfflineAccess = true,
-                    AccessTokenLifetime = 3600
+                    AllowedCorsOrigins = { "https://localhost:5002" },
+                    AllowAccessTokensViaBrowser = true,
+                    AllowOfflineAccess = true
                 }
             };
     }

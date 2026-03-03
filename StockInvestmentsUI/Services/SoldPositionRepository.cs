@@ -4,6 +4,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 using Newtonsoft.Json;
 using StockInvestmentsUI.Contracts;
 using StockInvestmentsUI.Models;
@@ -14,7 +15,7 @@ namespace StockInvestmentsUI.Services
     {
        // private readonly IHttpClientFactory _client;
 
-        public SoldPositionRepository(IHttpClientFactory client, TokenService tokenService) : base(client, tokenService)
+        public SoldPositionRepository(IHttpClientFactory client, IHttpContextAccessor httpContextAccessor) : base(client, httpContextAccessor)
         {
            // _client = client;
         }

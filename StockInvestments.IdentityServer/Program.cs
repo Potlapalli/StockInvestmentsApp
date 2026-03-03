@@ -27,20 +27,25 @@ builder.Services.AddIdentityServer(options =>
     .AddInMemoryIdentityResources(Config.IdentityResources);
 
 builder.Services.AddControllersWithViews();
-    //.AddJsonOptions(options =>
-    //{
-    //    options.JsonSerializerOptions.Converters
-    //        .Add(new JsonStringEnumConverter());
-    //});
+    
 builder.Services.AddRazorPages();
+
+builder.Services.AddCors(options => {
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.WithOrigins("https://localhost:5002")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
 
 var app = builder.Build();
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
-app.UseIdentityServer();
 app.UseAuthentication();
+app.UseIdentityServer();
 app.UseAuthorization();
 app.MapControllers();
 app.MapRazorPages();

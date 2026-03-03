@@ -5,12 +5,28 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Remove="Static\RedirectToLogin.razor" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Blazored.Toast" Version="3.1.2" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\StockInvestments.IdentityServer\StockInvestments.IdentityServer.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <UpToDateCheckInput Remove="Static\RedirectToLogin.razor" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="Static\RedirectToLogin.razor" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="RedirectToLogin.razor" />
   </ItemGroup>
 
 </Project>

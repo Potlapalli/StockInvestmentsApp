@@ -1,8 +1,9 @@
-﻿@page "/currentPositions/"
+﻿@page "/currentPositions"
+@attribute [Authorize]
 @using StockInvestmentsUI.Services
 
 @inject ICurrentPositionRepository _repo
-@inject TokenService TokenService
+
 
 <h3 class="card-title">CurrentPositions</h3>
 <hr />
@@ -75,8 +76,6 @@ else
 
     protected async override Task OnInitializedAsync()
     {
-        var xyz = TokenService.AccessToken;
-        Console.WriteLine("Token in page: " + TokenService.AccessToken);
         Model = await _repo.Get(Endpoints.CurrentPositionsEndpoint);
     }
 

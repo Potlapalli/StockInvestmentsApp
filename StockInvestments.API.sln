@@ -9,7 +9,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StockInvestmentsUI", "Stock
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StockInvestments.API.UnitTest", "StockInvestments.API.UnitTest\StockInvestments.API.UnitTest.csproj", "{F9FE93E2-6C63-43B4-B91C-BE859E7386D8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StockInvestments.IdentityServer", "StockInvestments.IdentityServer\StockInvestments.IdentityServer.csproj", "{B817AFD4-DD14-4D68-90DF-426AC675071D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StockInvestments.IdentityServer", "StockInvestments.IdentityServer\StockInvestments.IdentityServer.csproj", "{B817AFD4-DD14-4D68-90DF-426AC675071D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

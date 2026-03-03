@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 using StockInvestmentsUI.Contracts;
 using StockInvestmentsUI.Models;
 namespace StockInvestmentsUI.Services
@@ -13,7 +14,7 @@ namespace StockInvestmentsUI.Services
     {
        // private readonly IHttpClientFactory _client;
 
-        public RegistrationRepository(IHttpClientFactory client, TokenService tokenService) : base(client, tokenService)
+        public RegistrationRepository(IHttpClientFactory client, IHttpContextAccessor httpContextAccessor) : base(client, httpContextAccessor)
         {
            // _client = client;
         }
